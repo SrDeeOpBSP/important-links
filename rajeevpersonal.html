@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>विद्युत् परिचालन विभाग, बिलासपुर • Important Portals Directory</title>
+<style>
+  :root {
+    --primary: #091d36;
+    --primary-mid: #134074;
+    --accent: #0284c7;
+    --gold: #f59e0b;
+    --bg-gradient: linear-gradient(135deg, #dce7fa 0%, #c8daf5 45%, #e6eef8 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --item-bg: #ffffff;
+    --item-hover: #f0f9ff;
+    --path-bg: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: rgba(148, 163, 184, 0.35);
+    --shadow-card: 0 12px 30px -8px rgba(9, 29, 54, 0.14), 0 4px 12px -4px rgba(9, 29, 54, 0.08);
+  }
+
+  body.dark-theme {
+    --primary: #38bdf8;
+    --primary-mid: #0284c7;
+    --accent: #38bdf8;
+    --bg-gradient: radial-gradient(circle at top right, #1e293b 0%, #0b1221 55%, #050811 100%);
+    --card-bg: rgba(23, 33, 51, 0.95);
+    --item-bg: rgba(30, 41, 59, 0.96);
+    --item-hover: #263752;
+    --path-bg: #0f172a;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.2);
+    --shadow-card: 0 24px 48px -10px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.35;
+    min-height: 100vh;
+    transition: background 0.35s ease, color 0.35s ease;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Compact Sticky Header */
+  header {
+    background: linear-gradient(120deg, #041022 0%, #0b294d 50%, #154c85 100%);
+    color: #fff;
+    padding: 6px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 16px rgba(4, 16, 34, 0.32);
+    border-bottom: 2px solid rgba(251, 191, 36, 0.45);
+  }
+
+  .header-top {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rail-emblem {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(56, 189, 248, 0.2));
+    border: 1.5px solid rgba(251, 191, 36, 0.65);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .header-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    line-height: 1.1;
+    background: linear-gradient(to right, #ffffff 0%, #bae6fd 65%, #fde047 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header-sub {
+    font-size: 0.66rem;
+    color: #cbd5e1;
+    font-weight: 500;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #fff;
+    font-size: 0.66rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    border: 1px solid rgba(254, 240, 138, 0.5);
+  }
+
+  .theme-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .theme-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+  /* Main Container */
+  main {
+    max-width: 1380px;
+    margin: 8px auto 0 auto;
+    padding: 0 14px;
+  }
+
+  /* Compact Ornate Railway Banner */
+  .railway-banner {
+    background: linear-gradient(135deg, #06172d 0%, #0e3361 48%, #092447 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 8px 18px;
+    margin-bottom: 8px;
+    box-shadow: 0 8px 20px -6px rgba(6, 23, 45, 0.35);
+    border: 1.5px solid rgba(251, 191, 36, 0.45);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .railway-banner::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .banner-left-spacer {
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .banner-top-ornament {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fbbf24;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+
+  .banner-center {
+    text-align: center;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .banner-rly-line {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+    line-height: 1.15;
+  }
+  .banner-rly-line span {
+    color: #7dd3fc;
+  }
+
+  .banner-dept {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #fde047;
+    line-height: 1.15;
+    margin-top: 1px;
+  }
+
+  .mission-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.35));
+    border: 1px solid rgba(253, 224, 71, 0.7);
+    color: #fef9c3;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+  }
+
+  /* Avdharna Credit Box (Compact Right) */
+  .credit-box {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(125, 211, 252, 0.38);
+    border-left: 3px solid #fbbf24;
+    border-right: 3px solid #fbbf24;
+    border-radius: 8px;
+    padding: 5px 14px;
+    text-align: center;
+    min-width: 245px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .credit-role-tag {
+    display: inline-block;
+    background: rgba(251, 191, 36, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #fde047;
+    letter-spacing: 0.4px;
+  }
+
+  .credit-name {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-top: 1px;
+  }
+
+  .credit-desig {
+    font-size: 0.67rem;
+    font-weight: 500;
+    color: #bae6fd;
+    line-height: 1.15;
+  }
+
+  /* Directory Card Container */
+  .index-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(14px);
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border);
+  }
+
+  .hero-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .index-card h1 {
+    font-size: 1.15rem;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .count-pill {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 20px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    margin-top: 1px;
+  }
+
+  .search-wrapper {
+    position: relative;
+    min-width: 240px;
+    flex: 1;
+    max-width: 340px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 6px 12px 6px 32px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    outline: none;
+    transition: all 0.2s;
+    background: var(--path-bg);
+    color: var(--text);
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  /* Portal Cards Grid - 5 Columns on Desktop for Zero Scroll */
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .portal-card {
+    text-decoration: none;
+    background: var(--item-bg);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portal-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    background: var(--card-gradient, linear-gradient(90deg, #0284c7, #38bdf8));
+    transition: height 0.2s ease;
+  }
+
+  .portal-card::after {
+    content: "";
+    position: absolute;
+    top: -24px;
+    right: -24px;
+    width: 65px;
+    height: 65px;
+    background: var(--pill-bg, #e0f2fe);
+    border-radius: 50%;
+    opacity: 0.45;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .portal-card:hover {
+    transform: translateY(-3px);
+    background: var(--item-hover);
+    box-shadow: 0 12px 22px -8px rgba(11, 37, 69, 0.22);
+    border-color: var(--card-accent, #0284c7);
+  }
+  .portal-card:hover::before { height: 5px; }
+  .portal-card:hover::after { transform: scale(1.25); opacity: 0.7; }
+
+  .card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-left-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-num-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--card-gradient, #0284c7);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .module-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: var(--pill-bg, #e0f2fe);
+    color: var(--pill-txt, #0369a1);
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 5px;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .launch-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--path-bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+  .portal-card:hover .launch-circle {
+    background: var(--card-accent, #0284c7);
+    color: #ffffff;
+    border-color: var(--card-accent, #0284c7);
+    transform: rotate(12deg) scale(1.06);
+  }
+
+  .portal-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.25;
+    position: relative;
+    z-index: 1;
+    min-height: 2.3em;
+    display: flex;
+    align-items: center;
+  }
+
+  .portal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--path-bg);
+    border: 1px solid var(--border);
+    padding: 4px 8px;
+    border-radius: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .portal-url {
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mini-copy-btn {
+    background: var(--item-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 0.64rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.16s;
+  }
+  .mini-copy-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--item-hover);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 20px;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  .page-footer {
+    text-align: center;
+    margin-top: 8px;
+    padding-bottom: 6px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Strict Fit-to-Screen on Standard Desktop */
+  @media (min-width: 1024px) {
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    header { flex-shrink: 0; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      width: 100%;
+    }
+    .railway-banner { flex-shrink: 0; }
+    .index-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      justify-content: flex-start;
+    }
+    .cards-scroll-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .page-footer { flex-shrink: 0; }
+  }
+
+  /* Responsive Fallbacks for Tablets & Mobile */
+  @media (max-width: 1180px) {
+    .index-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 960px) {
+    .railway-banner { flex-direction: column; text-align: center; gap: 8px; }
+    .banner-left-spacer { display: none; }
+    .credit-box { width: 100%; max-width: 420px; }
+    .index-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .search-wrapper { min-width: 100%; }
+  }
+  @media (max-width: 460px) {
+    .index-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand-area">
+      <div class="rail-emblem">&#128646;</div>
+      <div>
+        <div class="header-title">RAILWAY OPERATIONAL &amp; IT PORTALS</div>
+        <div class="header-sub">Quick Access Directory &bull; Electrical (OP) Department</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">&#127769; Dark Mode</button>
+      <span class="badge">SECR &bull; BSP DIVISION</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Compact Horizontal Banner -->
+  <div class="railway-banner">
+    <div class="banner-left-spacer">
+      <div class="banner-top-ornament">
+        <span>&#9733; भारतीय रेल &bull; INDIAN RAILWAYS &#9733;</span>
+      </div>
+      <div class="mission-pill">&#128642; Our Mission: Smooth Train Operation</div>
+    </div>
+
+    <div class="banner-center">
+      <div class="banner-rly-line">दक्षिण पूर्व मध्य रेलवे, <span>बिलासपुर मंडल</span></div>
+      <div class="banner-dept">विद्युत् परिचालन विभाग</div>
+    </div>
+
+    <div class="credit-box">
+      <div class="credit-role-tag">अवधारणा</div>
+      <div class="credit-name">श्री राजीव सोनी</div>
+      <div class="credit-desig">सहायक मंडल विद्युत् अभियंता (परिचालन), बिलासपुर</div>
+    </div>
+  </div>
+
+  <!-- Directory Card -->
+  <div class="index-card">
+    <div class="hero-header">
+      <div>
+        <h1>Important Links <span class="count-pill">13 Portals</span></h1>
+        <p class="subtitle">Click on any portal card below to launch it directly in a new browser tab.</p>
+      </div>
+      <div class="search-wrapper">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="portalSearch" class="search-input" placeholder="Search portal (e.g. CMS, HRMS, ELocos, SLAM, NTES)..." oninput="filterPortals()">
+      </div>
+    </div>
+
+    <div class="cards-scroll-area">
+      <div class="index-grid" id="portalGrid">
+
+        <!-- 1. CMS Login -->
+        <a href="https://cms.indianrail.gov.in/CMSREPORT/JSPRWD/rpt/ReportLogin.jsp" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #2563eb; --card-gradient: linear-gradient(135deg, #2563eb, #3b82f6); --pill-bg: #dbeafe; --pill-txt: #1d4ed8;"
+           data-search="1. cms login crew management system report portal">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">01</span>
+                <span class="module-pill">&#128274; CMS PORTAL</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">CMS Login</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">cms.indianrail.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://cms.indianrail.gov.in/CMSREPORT/JSPRWD/rpt/ReportLogin.jsp', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 2. CMS Report Procedure -->
+        <a href="https://srdeeopbsp.github.io/cmsreport/CMS_Report_Guide.html" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #ea580c; --card-gradient: linear-gradient(135deg, #ea580c, #f97316); --pill-bg: #ffedd5; --pill-txt: #c2410c;"
+           data-search="2. cms report procedure guide manual viewing">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">02</span>
+                <span class="module-pill">&#128214; CMS GUIDE</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">CMS Report Procedure</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">srdeeopbsp.github.io/cmsreport</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://srdeeopbsp.github.io/cmsreport/CMS_Report_Guide.html', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 3. Analytics for Continual Improvement -->
+        <a href="https://iranalytics.cris.org.in/index_iranalytics.html" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #0284c7; --card-gradient: linear-gradient(135deg, #0284c7, #0ea5e9); --pill-bg: #e0f2fe; --pill-txt: #0369a1;"
+           data-search="3. analytics for continual improvement cris iranalytics">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">03</span>
+                <span class="module-pill">&#128200; ANALYTICS</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">Analytics for Continual Improvement</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">iranalytics.cris.org.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://iranalytics.cris.org.in/index_iranalytics.html', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 4. E-office -->
+        <a href="https://secr.eoffice.railnet.gov.in/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #0d9488; --card-gradient: linear-gradient(135deg, #0d9488, #14b8a6); --pill-bg: #ccfbf1; --pill-txt: #0f766e;"
+           data-search="4. e-office eoffice railnet file management">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">04</span>
+                <span class="module-pill">&#128193; RAILNET</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">E-office</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">secr.eoffice.railnet.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://secr.eoffice.railnet.gov.in/', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 5. Parichay -->
+        <a href="https://parichay.nic.in/pnv1/assets/login?sid=SPARROWMINRAIL" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #4f46e5; --card-gradient: linear-gradient(135deg, #4f46e5, #6366f1); --pill-bg: #e0e7ff; --pill-txt: #4338ca;"
+           data-search="5. parichay sparrow minrail nic sso login">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">05</span>
+                <span class="module-pill">&#128737; SPARROW</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">Parichay</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">parichay.nic.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://parichay.nic.in/pnv1/assets/login?sid=SPARROWMINRAIL', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 6. HRMS Login -->
+        <a href="https://hrms.indianrail.gov.in/HRMS/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #d97706; --card-gradient: linear-gradient(135deg, #d97706, #f59e0b); --pill-bg: #fef3c7; --pill-txt: #b45309;"
+           data-search="6. hrms login human resource management system">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">06</span>
+                <span class="module-pill">&#128100; HRMS</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">HRMS Login</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">hrms.indianrail.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://hrms.indianrail.gov.in/HRMS/', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 7. AIMS Portal -->
+        <a href="https://aims.indianrailways.gov.in/IPAS/LoginForms/Login.jsp" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #7c3aed; --card-gradient: linear-gradient(135deg, #7c3aed, #8b5cf6); --pill-bg: #ede9fe; --pill-txt: #6d28d9;"
+           data-search="7. aims aiims portal ipas indian railways">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">07</span>
+                <span class="module-pill">&#128179; IPAS / AIMS</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">AIMS Portal</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">aims.indianrailways.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://aims.indianrailways.gov.in/IPAS/LoginForms/Login.jsp', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 8. CLI Reporting & Performance Module -->
+        <a href="https://srdeeopbsp.github.io/BSP-Division-report/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #059669; --card-gradient: linear-gradient(135deg, #059669, #10b981); --pill-bg: #d1fae5; --pill-txt: #047857;"
+           data-search="8. cli reporting & performance module bsp division report">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">08</span>
+                <span class="module-pill">&#128202; BSP DIV</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">CLI Reporting &amp; Performance Module</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">srdeeopbsp.github.io/BSP-Division-report</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://srdeeopbsp.github.io/BSP-Division-report/', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 9. SANKET -->
+        <a href="https://srdeeopbsp.github.io/SANKET-SPM/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #e11d48; --card-gradient: linear-gradient(135deg, #e11d48, #f43f5e); --pill-bg: #ffe4e6; --pill-txt: #be123c;"
+           data-search="9. sanket spm speedometer signal analytics">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">09</span>
+                <span class="module-pill">&#128642; SPM</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">SANKET</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">srdeeopbsp.github.io/SANKET-SPM</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://srdeeopbsp.github.io/SANKET-SPM/', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 10. E-Sectional Video -->
+        <a href="https://srdeeopbsp.github.io/e-SECTIONAL-ROAD-LEARNING-VIDEOS/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #9333ea; --card-gradient: linear-gradient(135deg, #9333ea, #a855f7); --pill-bg: #f3e8ff; --pill-txt: #7e22ce;"
+           data-search="10. e-sectional video road learning elr videos section">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">10</span>
+                <span class="module-pill">&#127909; E-LR</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">E-Sectional Video</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">srdeeopbsp.github.io/e-SECTIONAL-ROAD...</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://srdeeopbsp.github.io/e-SECTIONAL-ROAD-LEARNING-VIDEOS/', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 11. ELocos -->
+        <a href="https://elocos.railnet.gov.in/foreinglinks.html" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #0891b2; --card-gradient: linear-gradient(135deg, #0891b2, #06b6d4); --pill-bg: #cffafe; --pill-txt: #0e7490;"
+           data-search="11. elocos railnet electric locomotive links">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">11</span>
+                <span class="module-pill">&#9889; ELOCOS</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">ELocos</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">elocos.railnet.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://elocos.railnet.gov.in/foreinglinks.html', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 12. SLAM -->
+        <a href="https://slam.indianrail.gov.in/SLAM/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #16a34a; --card-gradient: linear-gradient(135deg, #16a34a, #22c55e); --pill-bg: #dcfce7; --pill-txt: #15803d;"
+           data-search="12. slam indian rail locomotive asset management">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">12</span>
+                <span class="module-pill">&#128736; SLAM</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">SLAM</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">slam.indianrail.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://slam.indianrail.gov.in/SLAM/', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 13. NTES -->
+        <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #dc2626; --card-gradient: linear-gradient(135deg, #dc2626, #ef4444); --pill-bg: #fee2e2; --pill-txt: #b91c1c;"
+           data-search="13. ntes national train enquiry system live running status">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">13</span>
+                <span class="module-pill">&#128647; NTES</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">NTES</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">enquiry.indianrail.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://enquiry.indianrail.gov.in/mntes/', this)">Copy</button>
+          </div>
+        </a>
+
+      </div>
+      <div class="empty-state" id="emptyState">No matching portal found. Try a different search keyword.</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    विद्युत् परिचालन विभाग, बिलासपुर मंडल &bull; दक्षिण पूर्व मध्य रेलवे
+  </div>
+</main>
+
+<script>
+  function toggleTheme() {
+    const isDark = document.body.classList.toggle('dark-theme');
+    document.getElementById('themeBtn').innerHTML = isDark ? '&#9728;&#65039; Light Mode' : '&#127769; Dark Mode';
+  }
+
+  function filterPortals() {
+    const query = document.getElementById('portalSearch').value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.portal-card');
+    let visible = 0;
+
+    cards.forEach(card => {
+      const text = card.getAttribute('data-search');
+      if (!query || text.includes(query)) {
+        card.style.display = 'flex';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    document.getElementById('emptyState').style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  function copyUrl(e, url, btn) {
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard.writeText(url).then(() => {
+      const orig = btn.innerText;
+      btn.innerText = 'Copied!';
+      btn.style.background = '#dcfce7';
+      btn.style.color = '#15803d';
+      btn.style.borderColor = '#22c55e';
+      setTimeout(() => {
+        btn.innerText = orig;
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 1500);
+    });
+  }
+</script>
+
+</body>
+</html>
