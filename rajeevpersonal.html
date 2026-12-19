@@ -73,7 +73,7 @@
   }
 
   .header-top {
-    max-width: 1380px;
+    max-width: 1420px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -148,7 +148,7 @@
 
   /* Main Container */
   main {
-    max-width: 1380px;
+    max-width: 1420px;
     margin: 8px auto 0 auto;
     padding: 0 14px;
   }
@@ -333,7 +333,7 @@
     position: relative;
     min-width: 240px;
     flex: 1;
-    max-width: 340px;
+    max-width: 360px;
   }
 
   .search-input {
@@ -361,11 +361,11 @@
     font-size: 0.82rem;
   }
 
-  /* Portal Cards Grid - 5 Columns on Desktop */
+  /* Portal Cards Grid - 6 Columns on Wide Desktop so 17 cards fit neatly in 3 rows (Zero Scroll) */
   .index-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 11px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .portal-card {
@@ -373,7 +373,7 @@
     background: var(--item-bg);
     border: 1px solid var(--border);
     border-radius: 11px;
-    padding: 11px 12px;
+    padding: 11px 11px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -400,8 +400,8 @@
     position: absolute;
     top: -24px;
     right: -24px;
-    width: 65px;
-    height: 65px;
+    width: 60px;
+    height: 60px;
     background: var(--pill-bg, #e0f2fe);
     border-radius: 50%;
     opacity: 0.45;
@@ -422,7 +422,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     position: relative;
     z-index: 1;
   }
@@ -430,16 +430,17 @@
   .card-left-meta {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    min-width: 0;
   }
 
   .card-num-badge {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     border-radius: 6px;
     background: var(--card-gradient, #0284c7);
     color: #ffffff;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -453,18 +454,20 @@
     gap: 3px;
     background: var(--pill-bg, #e0f2fe);
     color: var(--pill-txt, #0369a1);
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     font-weight: 800;
-    padding: 2px 6px;
+    padding: 2px 5px;
     border-radius: 5px;
-    letter-spacing: 0.35px;
+    letter-spacing: 0.3px;
     text-transform: uppercase;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .launch-circle {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     background: var(--path-bg);
     border: 1px solid var(--border);
@@ -472,7 +475,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 800;
     flex-shrink: 0;
     transition: all 0.2s ease;
@@ -485,7 +488,7 @@
   }
 
   .portal-title {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 700;
     color: var(--text);
     margin-bottom: 8px;
@@ -501,17 +504,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 5px;
     background: var(--path-bg);
     border: 1px solid var(--border);
-    padding: 4px 8px;
+    padding: 4px 7px;
     border-radius: 6px;
     position: relative;
     z-index: 1;
   }
 
   .portal-url {
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     color: var(--text-muted);
     font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
     white-space: nowrap;
@@ -523,9 +526,9 @@
     background: var(--item-bg);
     color: var(--text);
     border: 1px solid var(--border);
-    padding: 2px 7px;
+    padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     font-weight: 700;
     cursor: pointer;
     flex-shrink: 0;
@@ -583,13 +586,16 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      overflow: hidden;
+      overflow-y: auto;
     }
     .page-footer { flex-shrink: 0; }
   }
 
   /* Responsive Fallbacks for Tablets & Mobile */
-  @media (max-width: 1180px) {
+  @media (max-width: 1240px) {
+    .index-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1060px) {
     .index-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (max-width: 960px) {
@@ -651,12 +657,12 @@
   <div class="index-card">
     <div class="hero-header">
       <div>
-        <h1>Important Links <span class="count-pill">15 Portals</span></h1>
+        <h1>Important Links <span class="count-pill">17 Portals</span></h1>
         <p class="subtitle">Click on any portal card below to launch it directly in a new browser tab.</p>
       </div>
       <div class="search-wrapper">
         <span class="search-icon">&#128269;</span>
-        <input type="text" id="portalSearch" class="search-input" placeholder="Search portal (e.g. CMS, COA, HRMS, ELocos, SLAM, NTES)..." oninput="filterPortals()">
+        <input type="text" id="portalSearch" class="search-input" placeholder="Search portal (CMS, HRMS, APAR, TPMS, ICMS, NTES)..." oninput="filterPortals()">
       </div>
     </div>
 
@@ -671,7 +677,7 @@
             <div class="card-top-row">
               <div class="card-left-meta">
                 <span class="card-num-badge">01</span>
-                <span class="module-pill">&#128274; CMS PORTAL</span>
+                <span class="module-pill">&#128274; CMS</span>
               </div>
               <span class="launch-circle">&#8599;</span>
             </div>
@@ -691,7 +697,7 @@
             <div class="card-top-row">
               <div class="card-left-meta">
                 <span class="card-num-badge">02</span>
-                <span class="module-pill">&#128214; CMS GUIDE</span>
+                <span class="module-pill">&#128214; GUIDE</span>
               </div>
               <span class="launch-circle">&#8599;</span>
             </div>
@@ -723,34 +729,14 @@
           </div>
         </a>
 
-        <!-- 04. COA MIS -->
-        <a href="https://coamis.indianrail.gov.in/" target="_blank" rel="noopener noreferrer"
-           class="portal-card" style="--card-accent: #0369a1; --card-gradient: linear-gradient(135deg, #0369a1, #0284c7); --pill-bg: #e0f2fe; --pill-txt: #075985;"
-           data-search="04 coa mis centralized information management system indian rail">
+        <!-- 04. E-office -->
+        <a href="https://secr.eoffice.railnet.gov.in/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #0d9488; --card-gradient: linear-gradient(135deg, #0d9488, #14b8a6); --pill-bg: #ccfbf1; --pill-txt: #0f766e;"
+           data-search="04 e-office eoffice railnet file management">
           <div>
             <div class="card-top-row">
               <div class="card-left-meta">
                 <span class="card-num-badge">04</span>
-                <span class="module-pill">&#128203; COA MIS</span>
-              </div>
-              <span class="launch-circle">&#8599;</span>
-            </div>
-            <div class="portal-title">COA MIS</div>
-          </div>
-          <div class="portal-footer">
-            <span class="portal-url">coamis.indianrail.gov.in</span>
-            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://coamis.indianrail.gov.in/', this)">Copy</button>
-          </div>
-        </a>
-
-        <!-- 05. E-office -->
-        <a href="https://secr.eoffice.railnet.gov.in/" target="_blank" rel="noopener noreferrer"
-           class="portal-card" style="--card-accent: #0d9488; --card-gradient: linear-gradient(135deg, #0d9488, #14b8a6); --pill-bg: #ccfbf1; --pill-txt: #0f766e;"
-           data-search="05 e-office eoffice railnet file management">
-          <div>
-            <div class="card-top-row">
-              <div class="card-left-meta">
-                <span class="card-num-badge">05</span>
                 <span class="module-pill">&#128193; RAILNET</span>
               </div>
               <span class="launch-circle">&#8599;</span>
@@ -763,39 +749,19 @@
           </div>
         </a>
 
-        <!-- 06. Parichay -->
-        <a href="https://parichay.nic.in/pnv1/assets/login?sid=SPARROWMINRAIL" target="_blank" rel="noopener noreferrer"
-           class="portal-card" style="--card-accent: #4f46e5; --card-gradient: linear-gradient(135deg, #4f46e5, #6366f1); --pill-bg: #e0e7ff; --pill-txt: #4338ca;"
-           data-search="06 parichay sparrow minrail nic sso login">
-          <div>
-            <div class="card-top-row">
-              <div class="card-left-meta">
-                <span class="card-num-badge">06</span>
-                <span class="module-pill">&#128737; SPARROW</span>
-              </div>
-              <span class="launch-circle">&#8599;</span>
-            </div>
-            <div class="portal-title">Parichay</div>
-          </div>
-          <div class="portal-footer">
-            <span class="portal-url">parichay.nic.in</span>
-            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://parichay.nic.in/pnv1/assets/login?sid=SPARROWMINRAIL', this)">Copy</button>
-          </div>
-        </a>
-
-        <!-- 07. HRMS Login -->
+        <!-- 05. HRMS -->
         <a href="https://hrms.indianrail.gov.in/HRMS/" target="_blank" rel="noopener noreferrer"
            class="portal-card" style="--card-accent: #d97706; --card-gradient: linear-gradient(135deg, #d97706, #f59e0b); --pill-bg: #fef3c7; --pill-txt: #b45309;"
-           data-search="07 hrms login human resource management system">
+           data-search="05 hrms login human resource management system">
           <div>
             <div class="card-top-row">
               <div class="card-left-meta">
-                <span class="card-num-badge">07</span>
+                <span class="card-num-badge">05</span>
                 <span class="module-pill">&#128100; HRMS</span>
               </div>
               <span class="launch-circle">&#8599;</span>
             </div>
-            <div class="portal-title">HRMS Login</div>
+            <div class="portal-title">HRMS</div>
           </div>
           <div class="portal-footer">
             <span class="portal-url">hrms.indianrail.gov.in</span>
@@ -803,7 +769,47 @@
           </div>
         </a>
 
-        <!-- 08. AIMS Portal -->
+        <!-- 06. APAR -->
+        <a href="https://hrms.indianrail.gov.in/IRAPAR/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #b45309; --card-gradient: linear-gradient(135deg, #b45309, #d97706); --pill-bg: #fef3c7; --pill-txt: #92400e;"
+           data-search="06 apar irapar annual performance appraisal report hrms">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">06</span>
+                <span class="module-pill">&#128221; APAR</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">APAR</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">hrms.indianrail.gov.in/IRAPAR</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://hrms.indianrail.gov.in/IRAPAR/', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 07. Sparrow -->
+        <a href="https://parichay.nic.in/pnv1/assets/login?sid=SPARROWMINRAIL" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #4f46e5; --card-gradient: linear-gradient(135deg, #4f46e5, #6366f1); --pill-bg: #e0e7ff; --pill-txt: #4338ca;"
+           data-search="07 sparrow parichay minrail nic sso login">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">07</span>
+                <span class="module-pill">&#128737; SPARROW</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">Sparrow</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">parichay.nic.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://parichay.nic.in/pnv1/assets/login?sid=SPARROWMINRAIL', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 08. AIMS -->
         <a href="https://aims.indianrailways.gov.in/IPAS/LoginForms/Login.jsp" target="_blank" rel="noopener noreferrer"
            class="portal-card" style="--card-accent: #7c3aed; --card-gradient: linear-gradient(135deg, #7c3aed, #8b5cf6); --pill-bg: #ede9fe; --pill-txt: #6d28d9;"
            data-search="08 aims aiims portal ipas indian railways">
@@ -811,11 +817,11 @@
             <div class="card-top-row">
               <div class="card-left-meta">
                 <span class="card-num-badge">08</span>
-                <span class="module-pill">&#128179; IPAS / AIMS</span>
+                <span class="module-pill">&#128179; IPAS</span>
               </div>
               <span class="launch-circle">&#8599;</span>
             </div>
-            <div class="portal-title">AIMS Portal</div>
+            <div class="portal-title">AIIMS</div>
           </div>
           <div class="portal-footer">
             <span class="portal-url">aims.indianrailways.gov.in</span>
@@ -823,34 +829,54 @@
           </div>
         </a>
 
-        <!-- 09. CLI Reporting & Performance Module -->
-        <a href="https://srdeeopbsp.github.io/BSP-Division-report/" target="_blank" rel="noopener noreferrer"
-           class="portal-card" style="--card-accent: #059669; --card-gradient: linear-gradient(135deg, #059669, #10b981); --pill-bg: #d1fae5; --pill-txt: #047857;"
-           data-search="09 cli reporting & performance module bsp division report">
+        <!-- 09. TPMS -->
+        <a href="https://secroads.gmsecr.in/login" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #be123c; --card-gradient: linear-gradient(135deg, #be123c, #e11d48); --pill-bg: #ffe4e6; --pill-txt: #9f1239;"
+           data-search="09 tpms secroads gmsecr train performance monitoring">
           <div>
             <div class="card-top-row">
               <div class="card-left-meta">
                 <span class="card-num-badge">09</span>
-                <span class="module-pill">&#128202; BSP DIV</span>
+                <span class="module-pill">&#128651; TPMS</span>
               </div>
               <span class="launch-circle">&#8599;</span>
             </div>
-            <div class="portal-title">CLI Reporting &amp; Performance Module</div>
+            <div class="portal-title">TPMS</div>
           </div>
           <div class="portal-footer">
-            <span class="portal-url">srdeeopbsp.github.io/BSP-Division-report</span>
-            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://srdeeopbsp.github.io/BSP-Division-report/', this)">Copy</button>
+            <span class="portal-url">secroads.gmsecr.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://secroads.gmsecr.in/login', this)">Copy</button>
           </div>
         </a>
 
-        <!-- 10. SANKET -->
-        <a href="https://srdeeopbsp.github.io/SANKET-SPM/" target="_blank" rel="noopener noreferrer"
-           class="portal-card" style="--card-accent: #e11d48; --card-gradient: linear-gradient(135deg, #e11d48, #f43f5e); --pill-bg: #ffe4e6; --pill-txt: #be123c;"
-           data-search="10 sanket spm speedometer signal analytics">
+        <!-- 10. CLI Reporting Module -->
+        <a href="https://srdeeopbsp.github.io/BSP-Division-report/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #059669; --card-gradient: linear-gradient(135deg, #059669, #10b981); --pill-bg: #d1fae5; --pill-txt: #047857;"
+           data-search="10 cli reporting module performance bsp division report">
           <div>
             <div class="card-top-row">
               <div class="card-left-meta">
                 <span class="card-num-badge">10</span>
+                <span class="module-pill">&#128202; BSP DIV</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">CLI Reporting Module</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">srdeeopbsp.github.io/BSP-Division</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://srdeeopbsp.github.io/BSP-Division-report/', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 11. SANKET -->
+        <a href="https://srdeeopbsp.github.io/SANKET-SPM/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #e11d48; --card-gradient: linear-gradient(135deg, #e11d48, #f43f5e); --pill-bg: #ffe4e6; --pill-txt: #be123c;"
+           data-search="11 sanket spm speedometer signal analytics">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">11</span>
                 <span class="module-pill">&#128642; SPM</span>
               </div>
               <span class="launch-circle">&#8599;</span>
@@ -863,14 +889,14 @@
           </div>
         </a>
 
-        <!-- 11. E-Sectional Video -->
+        <!-- 12. E-Sectional Video -->
         <a href="https://srdeeopbsp.github.io/e-SECTIONAL-ROAD-LEARNING-VIDEOS/" target="_blank" rel="noopener noreferrer"
            class="portal-card" style="--card-accent: #9333ea; --card-gradient: linear-gradient(135deg, #9333ea, #a855f7); --pill-bg: #f3e8ff; --pill-txt: #7e22ce;"
-           data-search="11 e-sectional video road learning elr videos section">
+           data-search="12 e-sectional video road learning elr videos section">
           <div>
             <div class="card-top-row">
               <div class="card-left-meta">
-                <span class="card-num-badge">11</span>
+                <span class="card-num-badge">12</span>
                 <span class="module-pill">&#127909; E-LR</span>
               </div>
               <span class="launch-circle">&#8599;</span>
@@ -878,48 +904,28 @@
             <div class="portal-title">E-Sectional Video</div>
           </div>
           <div class="portal-footer">
-            <span class="portal-url">srdeeopbsp.github.io/e-SECTIONAL-ROAD...</span>
+            <span class="portal-url">srdeeopbsp.github.io/e-SECTIONAL</span>
             <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://srdeeopbsp.github.io/e-SECTIONAL-ROAD-LEARNING-VIDEOS/', this)">Copy</button>
           </div>
         </a>
 
-        <!-- 12. ELocos -->
+        <!-- 13. E-Locos -->
         <a href="https://elocos.railnet.gov.in/" target="_blank" rel="noopener noreferrer"
            class="portal-card" style="--card-accent: #0891b2; --card-gradient: linear-gradient(135deg, #0891b2, #06b6d4); --pill-bg: #cffafe; --pill-txt: #0e7490;"
-           data-search="12 elocos railnet electric locomotive links">
-          <div>
-            <div class="card-top-row">
-              <div class="card-left-meta">
-                <span class="card-num-badge">12</span>
-                <span class="module-pill">&#9889; ELOCOS</span>
-              </div>
-              <span class="launch-circle">&#8599;</span>
-            </div>
-            <div class="portal-title">ELocos</div>
-          </div>
-          <div class="portal-footer">
-            <span class="portal-url">elocos.railnet.gov.in</span>
-            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://elocos.railnet.gov.in/', this)">Copy</button>
-          </div>
-        </a>
-
-        <!-- 13. Important Railway Links -->
-        <a href="https://elocos.railnet.gov.in/foreinglinks.html" target="_blank" rel="noopener noreferrer"
-           class="portal-card" style="--card-accent: #0f766e; --card-gradient: linear-gradient(135deg, #0f766e, #0d9488); --pill-bg: #ccfbf1; --pill-txt: #115e59;"
-           data-search="13 important railway links elocos foreign links">
+           data-search="13 e-locos elocos railnet electric locomotive links">
           <div>
             <div class="card-top-row">
               <div class="card-left-meta">
                 <span class="card-num-badge">13</span>
-                <span class="module-pill">&#128279; RAIL LINKS</span>
+                <span class="module-pill">&#9889; ELOCOS</span>
               </div>
               <span class="launch-circle">&#8599;</span>
             </div>
-            <div class="portal-title">Important Railway Links</div>
+            <div class="portal-title">E-Locos</div>
           </div>
           <div class="portal-footer">
-            <span class="portal-url">elocos.railnet.gov.in/foreinglinks.html</span>
-            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://elocos.railnet.gov.in/foreinglinks.html', this)">Copy</button>
+            <span class="portal-url">elocos.railnet.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://elocos.railnet.gov.in/', this)">Copy</button>
           </div>
         </a>
 
@@ -943,14 +949,34 @@
           </div>
         </a>
 
-        <!-- 15. NTES -->
-        <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer"
-           class="portal-card" style="--card-accent: #dc2626; --card-gradient: linear-gradient(135deg, #dc2626, #ef4444); --pill-bg: #fee2e2; --pill-txt: #b91c1c;"
-           data-search="15 ntes national train enquiry system live running status">
+        <!-- 15. ICMS -->
+        <a href="https://icms.indianrail.gov.in/reports/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #0369a1; --card-gradient: linear-gradient(135deg, #0369a1, #0284c7); --pill-bg: #e0f2fe; --pill-txt: #075985;"
+           data-search="15 icms integrated coaching management system reports">
           <div>
             <div class="card-top-row">
               <div class="card-left-meta">
                 <span class="card-num-badge">15</span>
+                <span class="module-pill">&#128203; ICMS</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">ICMS</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">icms.indianrail.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://icms.indianrail.gov.in/reports/', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 16. NTES -->
+        <a href="https://enquiry.indianrail.gov.in/mntes/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #dc2626; --card-gradient: linear-gradient(135deg, #dc2626, #ef4444); --pill-bg: #fee2e2; --pill-txt: #b91c1c;"
+           data-search="16 ntes national train enquiry system live running status">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">16</span>
                 <span class="module-pill">&#128647; NTES</span>
               </div>
               <span class="launch-circle">&#8599;</span>
@@ -960,6 +986,26 @@
           <div class="portal-footer">
             <span class="portal-url">enquiry.indianrail.gov.in</span>
             <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://enquiry.indianrail.gov.in/mntes/', this)">Copy</button>
+          </div>
+        </a>
+
+        <!-- 17. Important Railway Link -->
+        <a href="https://elocos.railnet.gov.in/foreinglinks.html" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #0f766e; --card-gradient: linear-gradient(135deg, #0f766e, #0d9488); --pill-bg: #ccfbf1; --pill-txt: #115e59;"
+           data-search="17 important railway link elocos foreign links">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">17</span>
+                <span class="module-pill">&#128279; LINKS</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">Important Railway Link</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">elocos.railnet.gov.in/foreinglinks</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://elocos.railnet.gov.in/foreinglinks.html', this)">Copy</button>
           </div>
         </a>
 
