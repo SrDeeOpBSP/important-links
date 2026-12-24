@@ -556,8 +556,8 @@
     font-weight: 600;
   }
 
-  /* System Map Modal (Lightbox + Zoom + Pan) */
-  .map-modal {
+  /* Shared Modal Base */
+  .modal-backdrop {
     display: none;
     position: fixed;
     inset: 0;
@@ -568,9 +568,11 @@
     justify-content: center;
     padding: 18px;
   }
-  .map-modal.active {
+  .modal-backdrop.active {
     display: flex;
   }
+
+  /* System Map Modal (Lightbox + Zoom + Pan) */
   .map-modal-content {
     background: var(--item-bg);
     border: 2px solid rgba(251, 191, 36, 0.55);
@@ -583,7 +585,7 @@
     overflow: hidden;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   }
-  .map-modal-header {
+  .modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -594,18 +596,18 @@
     gap: 10px;
     flex-shrink: 0;
   }
-  .map-modal-title {
+  .modal-title {
     font-size: 0.92rem;
     font-weight: 800;
     color: #fde047;
   }
-  .map-modal-actions {
+  .modal-actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 6px;
   }
-  .map-action-btn {
+  .modal-btn {
     background: rgba(255, 255, 255, 0.14);
     color: #fff;
     border: 1px solid rgba(255, 255, 255, 0.3);
@@ -617,7 +619,7 @@
     cursor: pointer;
     transition: all 0.2s;
   }
-  .map-action-btn:hover { background: rgba(255, 255, 255, 0.28); }
+  .modal-btn:hover { background: rgba(255, 255, 255, 0.28); }
   .zoom-level-badge {
     background: rgba(0, 0, 0, 0.35);
     border: 1px solid rgba(253, 224, 71, 0.5);
@@ -629,11 +631,11 @@
     min-width: 52px;
     text-align: center;
   }
-  .map-close-btn {
+  .modal-close-btn {
     background: #dc2626;
     border-color: #f87171;
   }
-  .map-close-btn:hover { background: #b91c1c; }
+  .modal-close-btn:hover { background: #b91c1c; }
   .map-modal-body {
     flex: 1;
     overflow: hidden;
@@ -670,6 +672,50 @@
     font-size: 0.7rem;
     font-weight: 600;
     pointer-events: none;
+  }
+
+  /* Shared Folder Modal */
+  .share-modal-content {
+    background: var(--item-bg);
+    color: var(--text);
+    border: 2px solid rgba(251, 191, 36, 0.55);
+    border-radius: 12px;
+    width: 92vw;
+    max-width: 540px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+  .share-modal-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.86rem;
+  }
+  .share-path-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--path-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'SFMono-Regular', Consolas, monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .share-note {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+  .share-steps {
+    padding-left: 18px;
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
   }
 
   /* Strict Fit-to-Screen on Standard Desktop */
@@ -773,12 +819,12 @@
   <div class="index-card">
     <div class="hero-header">
       <div>
-        <h1>Important Links <span class="count-pill">20 Portals</span></h1>
+        <h1>Important Links <span class="count-pill">21 Portals</span></h1>
         <p class="subtitle">Click on any portal card below to launch it directly in a new browser tab.</p>
       </div>
       <div class="search-wrapper">
         <span class="search-icon">&#128269;</span>
-        <input type="text" id="portalSearch" class="search-input" placeholder="Search portal (CMS, CCLMS, GeM, System Map, HRMS)..." oninput="filterPortals()">
+        <input type="text" id="portalSearch" class="search-input" placeholder="Search portal (CMS, CCLMS, GeM, RailNet, Map)..." oninput="filterPortals()">
       </div>
     </div>
 
@@ -1185,6 +1231,26 @@
           </div>
         </a>
 
+        <!-- 21. BSP RailNet Shared Folder -->
+        <a href="railnet://open"
+           class="portal-card" style="--card-accent: #0f766e; --card-gradient: linear-gradient(135deg, #0f766e, #14b8a6); --pill-bg: #ccfbf1; --pill-txt: #115e59;"
+           data-search="21 bsp railnet shared folder 10.206.2.18 run smb network">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">21</span>
+                <span class="module-pill">&#128194; SHARE</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">BSP RailNet</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">\\10.206.2.18</span>
+            <button type="button" class="mini-copy-btn" onclick="openShareModal(event)">Info</button>
+          </div>
+        </a>
+
       </div>
       <div class="empty-state" id="emptyState">No matching portal found. Try a different search keyword.</div>
     </div>
@@ -1196,23 +1262,48 @@
 </main>
 
 <!-- System Map Lightbox Modal -->
-<div class="map-modal" id="mapModal" onclick="if(event.target === this) closeMapModal()">
+<div class="modal-backdrop" id="mapModal" onclick="if(event.target === this) closeMapModal()">
   <div class="map-modal-content">
-    <div class="map-modal-header">
-      <div class="map-modal-title">&#128506;&#65039; प्रणाली मानचित्र &bull; दक्षिण पूर्व मध्य रेलवे, बिलासपुर संभाग (31.03.2025 तक)</div>
-      <div class="map-modal-actions">
-        <button type="button" class="map-action-btn" onclick="zoomOutMap()" title="Zoom Out (-)">&#8722;</button>
+    <div class="modal-header">
+      <div class="modal-title">&#128506;&#65039; प्रणाली मानचित्र &bull; दक्षिण पूर्व मध्य रेलवे, बिलासपुर संभाग (31.03.2025 तक)</div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn" onclick="zoomOutMap()" title="Zoom Out (-)">&#8722;</button>
         <span class="zoom-level-badge" id="zoomBadge">100%</span>
-        <button type="button" class="map-action-btn" onclick="zoomInMap()" title="Zoom In (+)">&#43;</button>
-        <button type="button" class="map-action-btn" onclick="resetMapZoom()" title="Reset Zoom">Reset</button>
-        <a href="system-map.jpeg" target="_blank" rel="noopener noreferrer" class="map-action-btn">New Tab &#8599;</a>
-        <a href="system-map.jpeg" download="SECR-BSP-System-Map.jpeg" class="map-action-btn">Download &#11015;</a>
-        <button type="button" class="map-action-btn map-close-btn" onclick="closeMapModal()">&#10005; Close</button>
+        <button type="button" class="modal-btn" onclick="zoomInMap()" title="Zoom In (+)">&#43;</button>
+        <button type="button" class="modal-btn" onclick="resetMapZoom()" title="Reset Zoom">Reset</button>
+        <a href="system-map.jpeg" target="_blank" rel="noopener noreferrer" class="modal-btn">New Tab &#8599;</a>
+        <a href="system-map.jpeg" download="SECR-BSP-System-Map.jpeg" class="modal-btn">Download &#11015;</a>
+        <button type="button" class="modal-btn modal-close-btn" onclick="closeMapModal()">&#10005; Close</button>
       </div>
     </div>
     <div class="map-modal-body" id="mapBody">
       <img id="mapImg" src="system-map.jpeg" alt="प्रणाली मानचित्र - दक्षिण पूर्व मध्य रेलवे, बिलासपुर संभाग">
       <div class="map-hint">Scroll to Zoom &bull; Drag to Pan &bull; Double-click to Reset</div>
+    </div>
+  </div>
+</div>
+
+<!-- BSP RailNet Shared Folder Info Modal -->
+<div class="modal-backdrop" id="shareModal" onclick="if(event.target === this) closeShareModal()">
+  <div class="share-modal-content">
+    <div class="modal-header">
+      <div class="modal-title">&#128194; BSP RailNet Shared Folder</div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-close-btn" onclick="closeShareModal()">&#10005; Close</button>
+      </div>
+    </div>
+    <div class="share-modal-body">
+      <div class="share-path-box">
+        <span id="sharePathText">\\10.206.2.18</span>
+        <button type="button" class="mini-copy-btn" onclick="copySharePath(this)">Copy Path</button>
+      </div>
+      <p class="share-note">
+        कार्ड पर क्लिक करने पर <code>railnet://open</code> चलता है (जिसके लिए <code>C:\RailNet\open_railnet.bat</code> और Registry सेटअप ज़रूरी है)। यदि किसी PC में सेटअप न हो:
+      </p>
+      <ol class="share-steps">
+        <li><b>Run Dialog:</b> <code>Win + R</code> दबाएँ, <code>\\10.206.2.18</code> पेस्ट करें और <b>Enter</b> दबाएँ।</li>
+        <li><b>Command Prompt:</b> <code>start "" explorer.exe "\\10.206.2.18"</code> चलाएँ।</li>
+      </ol>
     </div>
   </div>
 </div>
@@ -1245,6 +1336,40 @@
     e.preventDefault();
     e.stopPropagation();
     navigator.clipboard.writeText(url).then(() => {
+      const orig = btn.innerText;
+      btn.innerText = 'Copied!';
+      btn.style.background = '#dcfce7';
+      btn.style.color = '#15803d';
+      btn.style.borderColor = '#22c55e';
+      setTimeout(() => {
+        btn.innerText = orig;
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 1500);
+    });
+  }
+
+  // BSP RailNet Shared Folder Modal
+  function openShareModal(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const path = '\\\\10.206.2.18';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(path).catch(() => {});
+    }
+    document.getElementById('shareModal').classList.add('active');
+  }
+
+  function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('active');
+  }
+
+  function copySharePath(btn) {
+    const path = '\\\\10.206.2.18';
+    navigator.clipboard.writeText(path).then(() => {
       const orig = btn.innerText;
       btn.innerText = 'Copied!';
       btn.style.background = '#dcfce7';
@@ -1341,6 +1466,11 @@
   mapBody.addEventListener('dblclick', resetMapZoom);
 
   document.addEventListener('keydown', function(e) {
+    const shareOpen = document.getElementById('shareModal').classList.contains('active');
+    if (shareOpen && e.key === 'Escape') {
+      closeShareModal();
+      return;
+    }
     const isOpen = document.getElementById('mapModal').classList.contains('active');
     if (!isOpen) return;
     if (e.key === 'Escape') closeMapModal();
