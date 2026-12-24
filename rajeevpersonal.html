@@ -773,12 +773,12 @@
   <div class="index-card">
     <div class="hero-header">
       <div>
-        <h1>Important Links <span class="count-pill">19 Portals</span></h1>
+        <h1>Important Links <span class="count-pill">20 Portals</span></h1>
         <p class="subtitle">Click on any portal card below to launch it directly in a new browser tab.</p>
       </div>
       <div class="search-wrapper">
         <span class="search-icon">&#128269;</span>
-        <input type="text" id="portalSearch" class="search-input" placeholder="Search portal (CMS, CCLMS, System Map, HRMS, NTES)..." oninput="filterPortals()">
+        <input type="text" id="portalSearch" class="search-input" placeholder="Search portal (CMS, CCLMS, GeM, System Map, HRMS)..." oninput="filterPortals()">
       </div>
     </div>
 
@@ -1164,6 +1164,26 @@
             <button type="button" class="mini-copy-btn" onclick="event.stopPropagation(); openMapModal();">View</button>
           </div>
         </div>
+
+        <!-- 20. GeM -->
+        <a href="https://gem.gov.in/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #7c2d12; --card-gradient: linear-gradient(135deg, #7c2d12, #ea580c); --pill-bg: #ffedd5; --pill-txt: #9a3412;"
+           data-search="20 gem government e marketplace procurement portal india">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">20</span>
+                <span class="module-pill">&#128722; GEM</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">GeM</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">gem.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://gem.gov.in/', this)">Copy</button>
+          </div>
+        </a>
 
       </div>
       <div class="empty-state" id="emptyState">No matching portal found. Try a different search keyword.</div>
