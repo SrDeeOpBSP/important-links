@@ -819,12 +819,12 @@
   <div class="index-card">
     <div class="hero-header">
       <div>
-        <h1>Important Links <span class="count-pill">21 Portals</span></h1>
+        <h1>Important Links <span class="count-pill">22 Portals</span></h1>
         <p class="subtitle">Click on any portal card below to launch it directly in a new browser tab.</p>
       </div>
       <div class="search-wrapper">
         <span class="search-icon">&#128269;</span>
-        <input type="text" id="portalSearch" class="search-input" placeholder="Search portal (CMS, CCLMS, GeM, RailNet, Map)..." oninput="filterPortals()">
+        <input type="text" id="portalSearch" class="search-input" placeholder="Search portal (CMS, CCLMS, RTIS, GeM, RailNet, Map)..." oninput="filterPortals()">
       </div>
     </div>
 
@@ -1248,6 +1248,26 @@
           <div class="portal-footer">
             <span class="portal-url">\\10.206.2.18</span>
             <button type="button" class="mini-copy-btn" onclick="openShareModal(event)">Info</button>
+          </div>
+        </a>
+
+        <!-- 22. RTIS -->
+        <a href="https://rtis.indianrail.gov.in/RTISDashboardUI/login" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #4338ca; --card-gradient: linear-gradient(135deg, #4338ca, #0284c7); --pill-bg: #e0e7ff; --pill-txt: #3730a3;"
+           data-search="22 rtis real time train information system dashboard login indianrail">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">22</span>
+                <span class="module-pill">&#128225; RTIS</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">RTIS</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">rtis.indianrail.gov.in</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, 'https://rtis.indianrail.gov.in/RTISDashboardUI/login', this)">Copy</button>
           </div>
         </a>
 
