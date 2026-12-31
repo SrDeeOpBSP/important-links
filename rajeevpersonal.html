@@ -562,28 +562,28 @@
     position: fixed;
     inset: 0;
     z-index: 2000;
-    background: rgba(4, 16, 34, 0.88);
+    background: rgba(4, 16, 34, 0.96);
     backdrop-filter: blur(6px);
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 0;
   }
   .modal-backdrop.active {
     display: flex;
   }
 
-  /* System Map Modal (Lightbox + Zoom + Pan) */
+  /* Full-Screen System Map Modal (Lightbox + Zoom + Pan) */
   .map-modal-content {
-    background: var(--item-bg);
-    border: 2px solid rgba(251, 191, 36, 0.55);
-    border-radius: 12px;
-    width: 96vw;
-    max-width: 1320px;
-    height: 92vh;
+    background: #0f172a;
+    border: none;
+    border-radius: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    box-shadow: none;
   }
   .modal-header {
     display: flex;
@@ -595,6 +595,7 @@
     color: #ffffff;
     gap: 10px;
     flex-shrink: 0;
+    border-bottom: 1px solid rgba(251, 191, 36, 0.45);
   }
   .modal-title {
     font-size: 0.92rem;
@@ -638,6 +639,8 @@
   .modal-close-btn:hover { background: #b91c1c; }
   .map-modal-body {
     flex: 1;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     background: #0f172a;
     display: flex;
@@ -651,6 +654,8 @@
     cursor: grabbing;
   }
   .map-modal-body img {
+    width: 100%;
+    height: 100%;
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
@@ -661,10 +666,10 @@
   }
   .map-hint {
     position: absolute;
-    bottom: 10px;
+    bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(4, 16, 34, 0.82);
+    background: rgba(4, 16, 34, 0.85);
     color: #e2e8f0;
     border: 1px solid rgba(148, 163, 184, 0.35);
     padding: 4px 12px;
@@ -672,50 +677,6 @@
     font-size: 0.7rem;
     font-weight: 600;
     pointer-events: none;
-  }
-
-  /* Shared Folder Modal */
-  .share-modal-content {
-    background: var(--item-bg);
-    color: var(--text);
-    border: 2px solid rgba(251, 191, 36, 0.55);
-    border-radius: 12px;
-    width: 92vw;
-    max-width: 540px;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-  }
-  .share-modal-body {
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    font-size: 0.86rem;
-  }
-  .share-path-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: var(--path-bg);
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    padding: 9px 12px;
-    font-family: 'SFMono-Regular', Consolas, monospace;
-    font-size: 0.85rem;
-    font-weight: 700;
-  }
-  .share-note {
-    color: var(--text-muted);
-    font-size: 0.78rem;
-    line-height: 1.45;
-  }
-  .share-steps {
-    padding-left: 18px;
-    font-size: 0.8rem;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
   }
 
   /* Strict Fit-to-Screen on Standard Desktop */
@@ -819,7 +780,7 @@
   <div class="index-card">
     <div class="hero-header">
       <div>
-        <h1>Important Links <span class="count-pill">22 Portals</span></h1>
+        <h1>Important Links <span class="count-pill">24 Portals</span></h1>
         <p class="subtitle">Click on any portal card below to launch it directly in a new browser tab.</p>
       </div>
       <div class="search-wrapper">
@@ -1191,34 +1152,14 @@
           </div>
         </a>
 
-        <!-- 19. System Map -->
-        <div class="portal-card" role="button" tabindex="0" onclick="openMapModal()" onkeydown="if(event.key==='Enter'||event.key===' ') openMapModal()"
-             style="--card-accent: #ca8a04; --card-gradient: linear-gradient(135deg, #ca8a04, #eab308); --pill-bg: #fef9c3; --pill-txt: #854d0e;"
-             data-search="19 system map प्रणाली मानचित्र bilaspur division secr map">
+        <!-- 19. GeM -->
+        <a href="https://gem.gov.in/" target="_blank" rel="noopener noreferrer"
+           class="portal-card" style="--card-accent: #7c2d12; --card-gradient: linear-gradient(135deg, #7c2d12, #ea580c); --pill-bg: #ffedd5; --pill-txt: #9a3412;"
+           data-search="19 gem government e marketplace procurement portal india">
           <div>
             <div class="card-top-row">
               <div class="card-left-meta">
                 <span class="card-num-badge">19</span>
-                <span class="module-pill">&#128506;&#65039; MAP</span>
-              </div>
-              <span class="launch-circle">&#128065;</span>
-            </div>
-            <div class="portal-title">System Map (प्रणाली मानचित्र)</div>
-          </div>
-          <div class="portal-footer">
-            <span class="portal-url">system-map.jpeg</span>
-            <button type="button" class="mini-copy-btn" onclick="event.stopPropagation(); openMapModal();">View</button>
-          </div>
-        </div>
-
-        <!-- 20. GeM -->
-        <a href="https://gem.gov.in/" target="_blank" rel="noopener noreferrer"
-           class="portal-card" style="--card-accent: #7c2d12; --card-gradient: linear-gradient(135deg, #7c2d12, #ea580c); --pill-bg: #ffedd5; --pill-txt: #9a3412;"
-           data-search="20 gem government e marketplace procurement portal india">
-          <div>
-            <div class="card-top-row">
-              <div class="card-left-meta">
-                <span class="card-num-badge">20</span>
                 <span class="module-pill">&#128722; GEM</span>
               </div>
               <span class="launch-circle">&#8599;</span>
@@ -1231,34 +1172,14 @@
           </div>
         </a>
 
-        <!-- 21. BSP RailNet Shared Folder -->
-        <a href="railnet://open"
-           class="portal-card" style="--card-accent: #0f766e; --card-gradient: linear-gradient(135deg, #0f766e, #14b8a6); --pill-bg: #ccfbf1; --pill-txt: #115e59;"
-           data-search="21 bsp railnet shared folder 10.206.2.18 run smb network">
-          <div>
-            <div class="card-top-row">
-              <div class="card-left-meta">
-                <span class="card-num-badge">21</span>
-                <span class="module-pill">&#128194; SHARE</span>
-              </div>
-              <span class="launch-circle">&#8599;</span>
-            </div>
-            <div class="portal-title">BSP RailNet</div>
-          </div>
-          <div class="portal-footer">
-            <span class="portal-url">\\10.206.2.18</span>
-            <button type="button" class="mini-copy-btn" onclick="openShareModal(event)">Info</button>
-          </div>
-        </a>
-
-        <!-- 22. RTIS -->
+        <!-- 20. RTIS -->
         <a href="https://rtis.indianrail.gov.in/RTISDashboardUI/login" target="_blank" rel="noopener noreferrer"
            class="portal-card" style="--card-accent: #4338ca; --card-gradient: linear-gradient(135deg, #4338ca, #0284c7); --pill-bg: #e0e7ff; --pill-txt: #3730a3;"
-           data-search="22 rtis real time train information system dashboard login indianrail">
+           data-search="20 rtis real time train information system dashboard login indianrail">
           <div>
             <div class="card-top-row">
               <div class="card-left-meta">
-                <span class="card-num-badge">22</span>
+                <span class="card-num-badge">20</span>
                 <span class="module-pill">&#128225; RTIS</span>
               </div>
               <span class="launch-circle">&#8599;</span>
@@ -1271,6 +1192,92 @@
           </div>
         </a>
 
+        <!-- 21. RailNet Shared Folder -->
+        <a href="railnet://open"
+           class="portal-card" style="--card-accent: #0f766e; --card-gradient: linear-gradient(135deg, #0f766e, #14b8a6); --pill-bg: #ccfbf1; --pill-txt: #115e59;"
+           data-search="21 railnet shared folder 10.206.2.18 run smb network">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">21</span>
+                <span class="module-pill">&#128194; SHARE</span>
+              </div>
+              <span class="launch-circle">&#8599;</span>
+            </div>
+            <div class="portal-title">RailNet</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">\\10.206.2.18</span>
+            <button type="button" class="mini-copy-btn" onclick="copyUrl(event, '\\\\10.206.2.18', this)">Copy Path</button>
+          </div>
+        </a>
+
+        <!-- 22. BSP DIVISION SYSTEM MAP -->
+        <div class="portal-card" role="button" tabindex="0"
+             onclick="openMapModal('BSP DIV.jpeg', 'BSP DIVISION SYSTEM MAP &bull; दक्षिण पूर्व मध्य रेलवे', 'BSP-DIV-System-Map.jpeg')"
+             onkeydown="if(event.key==='Enter'||event.key===' ') openMapModal('BSP DIV.jpeg', 'BSP DIVISION SYSTEM MAP &bull; दक्षिण पूर्व मध्य रेलवे', 'BSP-DIV-System-Map.jpeg')"
+             style="--card-accent: #ca8a04; --card-gradient: linear-gradient(135deg, #ca8a04, #eab308); --pill-bg: #fef9c3; --pill-txt: #854d0e;"
+             data-search="22 bsp division system map प्रणाली मानचित्र bilaspur secr map">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">22</span>
+                <span class="module-pill">&#128506;&#65039; MAP</span>
+              </div>
+              <span class="launch-circle">&#128065;</span>
+            </div>
+            <div class="portal-title">BSP DIVISION SYSTEM MAP</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">BSP DIV.jpeg</span>
+            <button type="button" class="mini-copy-btn" onclick="event.stopPropagation(); openMapModal('BSP DIV.jpeg', 'BSP DIVISION SYSTEM MAP &bull; दक्षिण पूर्व मध्य रेलवे', 'BSP-DIV-System-Map.jpeg');">View</button>
+          </div>
+        </div>
+
+        <!-- 23. R DIV SYSTEM MAP -->
+        <div class="portal-card" role="button" tabindex="0"
+             onclick="openMapModal('R DIV.jpeg', 'R DIV SYSTEM MAP &bull; दक्षिण पूर्व मध्य रेलवे', 'R-DIV-System-Map.jpeg')"
+             onkeydown="if(event.key==='Enter'||event.key===' ') openMapModal('R DIV.jpeg', 'R DIV SYSTEM MAP &bull; दक्षिण पूर्व मध्य रेलवे', 'R-DIV-System-Map.jpeg')"
+             style="--card-accent: #0284c7; --card-gradient: linear-gradient(135deg, #0284c7, #38bdf8); --pill-bg: #e0f2fe; --pill-txt: #0369a1;"
+             data-search="23 r div system map प्रणाली मानचित्र raipur division secr map">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">23</span>
+                <span class="module-pill">&#128506;&#65039; MAP</span>
+              </div>
+              <span class="launch-circle">&#128065;</span>
+            </div>
+            <div class="portal-title">R DIV SYSTEM MAP</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">R DIV.jpeg</span>
+            <button type="button" class="mini-copy-btn" onclick="event.stopPropagation(); openMapModal('R DIV.jpeg', 'R DIV SYSTEM MAP &bull; दक्षिण पूर्व मध्य रेलवे', 'R-DIV-System-Map.jpeg');">View</button>
+          </div>
+        </div>
+
+        <!-- 24. NGP DIVISION SYSTEM MAP -->
+        <div class="portal-card" role="button" tabindex="0"
+             onclick="openMapModal('NGP DIV.jpeg', 'NGP DIVISION SYSTEM MAP &bull; दक्षिण पूर्व मध्य रेलवे', 'NGP-DIV-System-Map.jpeg')"
+             onkeydown="if(event.key==='Enter'||event.key===' ') openMapModal('NGP DIV.jpeg', 'NGP DIVISION SYSTEM MAP &bull; दक्षिण पूर्व मध्य रेलवे', 'NGP-DIV-System-Map.jpeg')"
+             style="--card-accent: #059669; --card-gradient: linear-gradient(135deg, #059669, #34d399); --pill-bg: #d1fae5; --pill-txt: #047857;"
+             data-search="24 ngp division system map प्रणाली मानचित्र nagpur secr map">
+          <div>
+            <div class="card-top-row">
+              <div class="card-left-meta">
+                <span class="card-num-badge">24</span>
+                <span class="module-pill">&#128506;&#65039; MAP</span>
+              </div>
+              <span class="launch-circle">&#128065;</span>
+            </div>
+            <div class="portal-title">NGP DIVISION SYSTEM MAP</div>
+          </div>
+          <div class="portal-footer">
+            <span class="portal-url">NGP DIV.jpeg</span>
+            <button type="button" class="mini-copy-btn" onclick="event.stopPropagation(); openMapModal('NGP DIV.jpeg', 'NGP DIVISION SYSTEM MAP &bull; दक्षिण पूर्व मध्य रेलवे', 'NGP-DIV-System-Map.jpeg');">View</button>
+          </div>
+        </div>
+
       </div>
       <div class="empty-state" id="emptyState">No matching portal found. Try a different search keyword.</div>
     </div>
@@ -1281,49 +1288,25 @@
   </div>
 </main>
 
-<!-- System Map Lightbox Modal -->
+<!-- Full-Screen System Map Lightbox Modal -->
 <div class="modal-backdrop" id="mapModal" onclick="if(event.target === this) closeMapModal()">
-  <div class="map-modal-content">
+  <div class="map-modal-content" id="mapModalContent">
     <div class="modal-header">
-      <div class="modal-title">&#128506;&#65039; प्रणाली मानचित्र &bull; दक्षिण पूर्व मध्य रेलवे, बिलासपुर संभाग (31.03.2025 तक)</div>
+      <div class="modal-title" id="mapModalTitle">&#128506;&#65039; SYSTEM MAP &bull; दक्षिण पूर्व मध्य रेलवे</div>
       <div class="modal-actions">
         <button type="button" class="modal-btn" onclick="zoomOutMap()" title="Zoom Out (-)">&#8722;</button>
         <span class="zoom-level-badge" id="zoomBadge">100%</span>
         <button type="button" class="modal-btn" onclick="zoomInMap()" title="Zoom In (+)">&#43;</button>
         <button type="button" class="modal-btn" onclick="resetMapZoom()" title="Reset Zoom">Reset</button>
-        <a href="system-map.jpeg" target="_blank" rel="noopener noreferrer" class="modal-btn">New Tab &#8599;</a>
-        <a href="system-map.jpeg" download="SECR-BSP-System-Map.jpeg" class="modal-btn">Download &#11015;</a>
+        <button type="button" class="modal-btn" id="fullscreenBtn" onclick="toggleMapFullscreen()" title="Fullscreen (F)">Fullscreen</button>
+        <a id="mapNewTabLink" href="BSP DIV.jpeg" target="_blank" rel="noopener noreferrer" class="modal-btn">New Tab &#8599;</a>
+        <a id="mapDownloadLink" href="BSP DIV.jpeg" download="BSP-DIV-System-Map.jpeg" class="modal-btn">Download &#11015;</a>
         <button type="button" class="modal-btn modal-close-btn" onclick="closeMapModal()">&#10005; Close</button>
       </div>
     </div>
     <div class="map-modal-body" id="mapBody">
-      <img id="mapImg" src="system-map.jpeg" alt="प्रणाली मानचित्र - दक्षिण पूर्व मध्य रेलवे, बिलासपुर संभाग">
-      <div class="map-hint">Scroll to Zoom &bull; Drag to Pan &bull; Double-click to Reset</div>
-    </div>
-  </div>
-</div>
-
-<!-- BSP RailNet Shared Folder Info Modal -->
-<div class="modal-backdrop" id="shareModal" onclick="if(event.target === this) closeShareModal()">
-  <div class="share-modal-content">
-    <div class="modal-header">
-      <div class="modal-title">&#128194; BSP RailNet Shared Folder</div>
-      <div class="modal-actions">
-        <button type="button" class="modal-btn modal-close-btn" onclick="closeShareModal()">&#10005; Close</button>
-      </div>
-    </div>
-    <div class="share-modal-body">
-      <div class="share-path-box">
-        <span id="sharePathText">\\10.206.2.18</span>
-        <button type="button" class="mini-copy-btn" onclick="copySharePath(this)">Copy Path</button>
-      </div>
-      <p class="share-note">
-        कार्ड पर क्लिक करने पर <code>railnet://open</code> चलता है (जिसके लिए <code>C:\RailNet\open_railnet.bat</code> और Registry सेटअप ज़रूरी है)। यदि किसी PC में सेटअप न हो:
-      </p>
-      <ol class="share-steps">
-        <li><b>Run Dialog:</b> <code>Win + R</code> दबाएँ, <code>\\10.206.2.18</code> पेस्ट करें और <b>Enter</b> दबाएँ।</li>
-        <li><b>Command Prompt:</b> <code>start "" explorer.exe "\\10.206.2.18"</code> चलाएँ।</li>
-      </ol>
+      <img id="mapImg" src="BSP DIV.jpeg" alt="System Map - दक्षिण पूर्व मध्य रेलवे">
+      <div class="map-hint">Scroll to Zoom &bull; Drag to Pan &bull; Double-click to Reset &bull; F for Fullscreen</div>
     </div>
   </div>
 </div>
@@ -1370,40 +1353,6 @@
     });
   }
 
-  // BSP RailNet Shared Folder Modal
-  function openShareModal(e) {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    const path = '\\\\10.206.2.18';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(path).catch(() => {});
-    }
-    document.getElementById('shareModal').classList.add('active');
-  }
-
-  function closeShareModal() {
-    document.getElementById('shareModal').classList.remove('active');
-  }
-
-  function copySharePath(btn) {
-    const path = '\\\\10.206.2.18';
-    navigator.clipboard.writeText(path).then(() => {
-      const orig = btn.innerText;
-      btn.innerText = 'Copied!';
-      btn.style.background = '#dcfce7';
-      btn.style.color = '#15803d';
-      btn.style.borderColor = '#22c55e';
-      setTimeout(() => {
-        btn.innerText = orig;
-        btn.style.background = '';
-        btn.style.color = '';
-        btn.style.borderColor = '';
-      }, 1500);
-    });
-  }
-
   // System Map Zoom & Pan Controls
   let mapScale = 1;
   let mapTranslateX = 0;
@@ -1412,9 +1361,15 @@
   let dragStartX = 0;
   let dragStartY = 0;
 
+  const mapModal = document.getElementById('mapModal');
+  const mapModalContent = document.getElementById('mapModalContent');
   const mapBody = document.getElementById('mapBody');
   const mapImg = document.getElementById('mapImg');
+  const mapModalTitle = document.getElementById('mapModalTitle');
+  const mapNewTabLink = document.getElementById('mapNewTabLink');
+  const mapDownloadLink = document.getElementById('mapDownloadLink');
   const zoomBadge = document.getElementById('zoomBadge');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
 
   function applyMapTransform() {
     mapImg.style.transform = `translate(${mapTranslateX}px, ${mapTranslateY}px) scale(${mapScale})`;
@@ -1445,15 +1400,47 @@
     applyMapTransform();
   }
 
-  function openMapModal() {
-    resetMapZoom();
-    document.getElementById('mapModal').classList.add('active');
+  function syncFullscreenButton() {
+    const isFs = Boolean(document.fullscreenElement);
+    fullscreenBtn.innerText = isFs ? 'Exit Fullscreen' : 'Fullscreen';
   }
 
-  function closeMapModal() {
+  async function toggleMapFullscreen() {
+    try {
+      if (!document.fullscreenElement) {
+        const target = mapModalContent.requestFullscreen ? mapModalContent : mapModal;
+        if (target.requestFullscreen) {
+          await target.requestFullscreen();
+        }
+      } else if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch (_) {}
+    syncFullscreenButton();
+  }
+
+  document.addEventListener('fullscreenchange', syncFullscreenButton);
+
+  function openMapModal(src, title, downloadName) {
+    mapImg.src = src;
+    mapImg.alt = title;
+    mapModalTitle.innerHTML = '&#128506;&#65039; ' + title;
+    mapNewTabLink.href = src;
+    mapDownloadLink.href = src;
+    mapDownloadLink.setAttribute('download', downloadName);
+    resetMapZoom();
+    mapModal.classList.add('active');
+    syncFullscreenButton();
+  }
+
+  async function closeMapModal() {
     isDraggingMap = false;
     mapBody.classList.remove('dragging');
-    document.getElementById('mapModal').classList.remove('active');
+    mapModal.classList.remove('active');
+    if (document.fullscreenElement && document.exitFullscreen) {
+      try { await document.exitFullscreen(); } catch (_) {}
+    }
+    syncFullscreenButton();
   }
 
   mapBody.addEventListener('wheel', function(e) {
@@ -1486,14 +1473,10 @@
   mapBody.addEventListener('dblclick', resetMapZoom);
 
   document.addEventListener('keydown', function(e) {
-    const shareOpen = document.getElementById('shareModal').classList.contains('active');
-    if (shareOpen && e.key === 'Escape') {
-      closeShareModal();
-      return;
-    }
-    const isOpen = document.getElementById('mapModal').classList.contains('active');
+    const isOpen = mapModal.classList.contains('active');
     if (!isOpen) return;
     if (e.key === 'Escape') closeMapModal();
+    if (e.key === 'f' || e.key === 'F') toggleMapFullscreen();
     if (e.key === '+' || e.key === '=') zoomInMap();
     if (e.key === '-') zoomOutMap();
     if (e.key === '0') resetMapZoom();
